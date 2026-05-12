@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Sistem Operasi</title>
+  <meta name="description" content="Visualisasi Race Condition, Deadlock, dan Gatekeeper pada Talent Matching AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header id="hero" class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <span class="hero-badge">⚙️ Konsep Sistem Operasi</span>
+      <h1 class="hero-title">Simulasi Sistem Operasi</h1>
+      <p class="hero-subtitle">Visualisasi <span class="accent-red">Race Condition</span>, <span class="accent-yellow">Deadlock</span>, dan <span class="accent-green">Gatekeeper</span> pada sistem <strong>Talent Matching AI</strong>.</p>
+      <div class="hero-scroll-hint"><span>Scroll ke bawah</span><div class="scroll-arrow"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- RACE CONDITION -->
+    <section id="race-condition" class="sim-section">
+      <div class="container">
+        <div class="sim-card card-race">
+          <div class="card-header"><div class="status-dot dot-red pulse"></div><h2>Race Condition</h2><span class="card-tag tag-red">KRITIS</span></div>
+          <p class="card-desc">Kedua thread mengakses data secara bersamaan tanpa sinkronisasi, menyebabkan <em>konflik data</em>.</p>
+
+          <!-- ANALOGI -->
+          <div class="analogy-box analogy-red">
+            <div class="analogy-header">💡 Analogi Sederhana</div>
+            <p class="analogy-text">
+              Bayangkan <strong>dua orang mengedit dokumen Google Docs yang sama secara offline</strong>.
+              Si A menambahkan paragraf baru, Si B menghapus paragraf lama. Keduanya bekerja dari salinan yang sama.
+              Ketika keduanya menyimpan, salah satu perubahan akan <em>tertimpa</em> dan hilang — karena tidak ada yang tahu perubahan orang lain.
+              Inilah yang terjadi pada <strong>Race Condition</strong>: dua proses berlomba mengubah data yang sama tanpa koordinasi.
+            </p>
+          </div>
+
+          <div class="thread-grid">
+            <div class="thread-box" id="rc-thread-ai"><div class="thread-label">🤖 Thread AI</div><div class="thread-action">Menambahkan skill <code>Machine Learning</code></div><div class="thread-progress"><div class="progress-bar bar-red" id="rc-bar-ai"></div></div><div class="thread-status" id="rc-status-ai">Menunggu</div></div>
+            <div class="thread-box" id="rc-thread-user"><div class="thread-label">👤 Thread Pengguna</div><div class="thread-action">Menghapus skill <code>Python</code></div><div class="thread-progress"><div class="progress-bar bar-red" id="rc-bar-user"></div></div><div class="thread-status" id="rc-status-user">Menunggu</div></div>
+          </div>
+          <div class="sim-output" id="rc-output"><div class="output-label">📟 Keluaran</div><div class="output-content" id="rc-output-content"></div></div>
+          <button class="sim-btn btn-red" id="btn-race" onclick="runRaceCondition()"><span class="btn-icon">▶</span> Jalankan Race Condition</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEADLOCK -->
+    <section id="deadlock" class="sim-section">
+      <div class="container">
+        <div class="sim-card card-deadlock">
+          <div class="card-header"><div class="status-dot dot-yellow pulse"></div><h2>Deadlock</h2><span class="card-tag tag-yellow">PERINGATAN</span></div>
+          <p class="card-desc">Dua thread saling mengunci resource dan menunggu satu sama lain, menyebabkan <em>sistem macet total</em>.</p>
+
+          <!-- ANALOGI -->
+          <div class="analogy-box analogy-yellow">
+            <div class="analogy-header">💡 Analogi Sederhana</div>
+            <p class="analogy-text">
+              Bayangkan <strong>dua mobil bertemu di jembatan sempit yang hanya muat satu mobil</strong>.
+              Mobil A sudah masuk dari kiri, Mobil B sudah masuk dari kanan. Tidak ada yang mau mundur.
+              Keduanya saling menunggu yang lain untuk minggir, tapi tidak ada yang bergerak.
+              Hasilnya? <em>Macet total selamanya</em>. Inilah <strong>Deadlock</strong>: setiap proses memegang resource yang dibutuhkan proses lain, dan semua menunggu tanpa akhir.
+            </p>
+          </div>
+
+          <div class="thread-grid">
+            <div class="thread-box" id="dl-thread-a"><div class="thread-label">🔒 Thread A</div><div class="thread-action">Mengunci <code>Kandidat DB</code></div><div class="thread-progress"><div class="progress-bar bar-yellow" id="dl-bar-a"></div></div><div class="thread-status" id="dl-status-a">Menunggu</div></div>
+            <div class="thread-box" id="dl-thread-b"><div class="thread-label">🔒 Thread B</div><div class="thread-action">Mengunci <code>Job DB</code></div><div class="thread-progress"><div class="progress-bar bar-yellow" id="dl-bar-b"></div></div><div class="thread-status" id="dl-status-b">Menunggu</div></div>
+          </div>
+          <div class="deadlock-visual" id="dl-visual">
+            <div class="dl-node dl-node-a"><span>Thread A</span><small>memegang: Kandidat DB</small></div>
+            <div class="dl-arrows"><div class="dl-arrow arrow-right"><span>menunggu Job DB →</span></div><div class="dl-arrow arrow-left"><span>← menunggu Kandidat DB</span></div></div>
+            <div class="dl-node dl-node-b"><span>Thread B</span><small>memegang: Job DB</small></div>
+          </div>
+          <div class="sim-output" id="dl-output"><div class="output-label">📟 Keluaran</div><div class="output-content" id="dl-output-content"></div></div>
+          <button class="sim-btn btn-yellow" id="btn-deadlock" onclick="runDeadlock()"><span class="btn-icon">▶</span> Jalankan Deadlock</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATEKEEPER -->
+    <section id="gatekeeper" class="sim-section">
+      <div class="container">
+        <div class="sim-card card-gatekeeper">
+          <div class="card-header"><div class="status-dot dot-green pulse"></div><h2>Solusi: Gatekeeper</h2><span class="card-tag tag-green">SOLUSI</span></div>
+          <p class="card-desc">Semua thread wajib mengakses resource dengan urutan tetap: <strong>Kandidat → Job</strong>. Gatekeeper menjamin tidak ada circular wait (saling tunggu berputar).</p>
+
+          <!-- ANALOGI -->
+          <div class="analogy-box analogy-green">
+            <div class="analogy-header">💡 Analogi Sederhana</div>
+            <p class="analogy-text">
+              Bayangkan di jembatan sempit tadi sekarang ada <strong>seorang petugas lalu lintas (pak polisi)</strong>.
+              Pak polisi mengatur: <em>"Semua mobil harus lewat dari arah kiri dulu, baru dari kanan."</em>
+              Dengan aturan ini, tidak akan ada dua mobil yang bertemu di tengah jembatan.
+              Inilah <strong>Gatekeeper</strong>: "penjaga gerbang" yang memastikan semua proses mengakses resource dalam urutan yang sama, sehingga deadlock mustahil terjadi.
+            </p>
+          </div>
+
+          <div class="gatekeeper-flow" id="gk-flow">
+            <div class="flow-step" id="gk-step-1"><div class="flow-icon">📨</div><div class="flow-text">Permintaan Thread</div></div>
+            <div class="flow-connector"><div class="connector-line"></div></div>
+            <div class="flow-step" id="gk-step-2"><div class="flow-icon">🛡️</div><div class="flow-text">Gatekeeper</div></div>
+            <div class="flow-connector"><div class="connector-line"></div></div>
+            <div class="flow-step" id="gk-step-3"><div class="flow-icon">🔍</div><div class="flow-text">Cek Urutan</div></div>
+            <div class="flow-connector"><div class="connector-line"></div></div>
+            <div class="flow-step" id="gk-step-4"><div class="flow-icon">🔐</div><div class="flow-text">Kunci Resource</div></div>
+            <div class="flow-connector"><div class="connector-line"></div></div>
+            <div class="flow-step" id="gk-step-5"><div class="flow-icon">✅</div><div class="flow-text">Berhasil</div></div>
+          </div>
+          <div class="priority-badge"><span>🚇 Terowongan Prioritas Resource</span><small>Kandidat DB → Job DB (urutan tetap)</small></div>
+          <div class="sim-output" id="gk-output"><div class="output-label">📟 Keluaran</div><div class="output-content" id="gk-output-content"></div></div>
+          <button class="sim-btn btn-green" id="btn-gatekeeper" onclick="activateGatekeeper()"><span class="btn-icon">🛡️</span> Aktifkan Gatekeeper</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALISIS KONDISI COFFMAN -->
+    <section id="coffman-analysis" class="sim-section">
+      <div class="container">
+        <div class="sim-card card-coffman">
+          <div class="card-header">
+            <div class="status-dot dot-cyan pulse"></div>
+            <h2>Analisis Kondisi Coffman yang Dipecahkan</h2>
+            <span class="card-tag tag-cyan">ANALISIS</span>
+          </div>
+
+          <!-- Pengantar 4 Kondisi Coffman -->
+          <div class="coffman-intro">
+            <p class="card-desc">Deadlock terjadi jika <strong>keempat</strong> kondisi Coffman terpenuhi secara bersamaan:</p>
+            <div class="coffman-grid">
+              <div class="coffman-item">
+                <div class="coffman-number">1</div>
+                <div class="coffman-detail">
+                  <strong>Mutual Exclusion</strong>
+                  <span>Resource hanya bisa digunakan satu thread pada satu waktu.</span>
+                </div>
+              </div>
+              <div class="coffman-item">
+                <div class="coffman-number">2</div>
+                <div class="coffman-detail">
+                  <strong>Hold and Wait</strong>
+                  <span>Thread memegang resource sambil menunggu resource lain.</span>
+                </div>
+              </div>
+              <div class="coffman-item">
+                <div class="coffman-number">3</div>
+                <div class="coffman-detail">
+                  <strong>No Preemption</strong>
+                  <span>Resource tidak bisa diambil paksa dari thread yang sedang memegangnya.</span>
+                </div>
+              </div>
+              <div class="coffman-item coffman-selected">
+                <div class="coffman-number selected">4</div>
+                <div class="coffman-detail">
+                  <strong>Circular Wait <span class="coffman-chosen-badge">✦ DIPILIH</span></strong>
+                  <span>Terdapat rantai siklus: Thread A menunggu resource Thread B, Thread B menunggu resource Thread A.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kondisi yang Dipilih -->
+          <div class="coffman-section">
+            <div class="section-label label-cyan">01</div>
+            <h3 class="coffman-heading">Kondisi yang Dipilih: <span class="accent-cyan">Circular Wait</span></h3>
+            <p class="coffman-text">
+              Dari keempat kondisi Coffman, kami memilih untuk memecahkan <strong>Circular Wait</strong> secara arsitektural.
+              Circular Wait adalah kondisi paling kritis karena menjadi <em>"pemicu akhir"</em> yang menyebabkan deadlock benar-benar terjadi.
+            </p>
+          </div>
+
+          <!-- Penjelasan Masalah -->
+          <div class="coffman-section">
+            <div class="section-label label-red">02</div>
+            <h3 class="coffman-heading">Penjelasan Masalah</h3>
+            <p class="coffman-text">
+              <strong>Circular Wait</strong> terjadi ketika dua atau lebih thread saling menunggu resource dalam bentuk siklus (lingkaran), sehingga tidak ada satupun thread yang bisa melanjutkan eksekusi.
+            </p>
+            <div class="coffman-problem-visual">
+              <div class="problem-cycle">
+                <div class="cycle-node cycle-a">Thread A<small>pegang: Kandidat DB</small></div>
+                <div class="cycle-arrow cycle-arrow-right">menunggu →</div>
+                <div class="cycle-node cycle-b">Thread B<small>pegang: Job DB</small></div>
+                <div class="cycle-arrow cycle-arrow-left">← menunggu</div>
+              </div>
+              <div class="problem-label">⚠ Siklus Tunggu Berputar — Deadlock!</div>
+            </div>
+            <div class="analogy-box analogy-yellow" style="margin-top: 16px;">
+              <div class="analogy-header">💡 Analogi</div>
+              <p class="analogy-text">
+                Bayangkan <strong>4 mobil tiba di perempatan secara bersamaan</strong>, masing-masing menunggu mobil di sebelah kanannya untuk jalan duluan.
+                Mobil A tunggu Mobil B, Mobil B tunggu Mobil C, Mobil C tunggu Mobil D, Mobil D tunggu Mobil A.
+                Hasilnya: <em>tidak ada yang bergerak selamanya</em> — itulah Circular Wait.
+              </p>
+            </div>
+          </div>
+
+          <!-- Solusi Arsitektural -->
+          <div class="coffman-section">
+            <div class="section-label label-green">03</div>
+            <h3 class="coffman-heading">Solusi Arsitektural: <span class="accent-green">Priority Resource Tunnel (Gatekeeper System)</span></h3>
+            <p class="coffman-text">
+              Sistem menggunakan arsitektur <strong>"Priority Resource Tunnel"</strong> yang dikelola oleh <strong>Gatekeeper</strong>.
+              Pendekatan ini memecahkan Circular Wait pada <em>level arsitektur</em>, bukan hanya pada level kode — artinya deadlock <strong>mustahil secara struktural</strong>.
+            </p>
+          </div>
+
+          <!-- Cara Kerja Solusi -->
+          <div class="coffman-section">
+            <div class="section-label label-cyan">04</div>
+            <h3 class="coffman-heading">Cara Kerja Solusi</h3>
+            <div class="solution-steps">
+              <div class="solution-step">
+                <div class="step-icon">🏷️</div>
+                <div class="step-content">
+                  <strong>Pemberian Urutan Prioritas Tetap</strong>
+                  <p>Semua resource di dalam sistem diberi nomor urutan prioritas yang tetap (tidak berubah).</p>
+                  <div class="step-example">
+                    <code>1. Kandidat DB</code> → <code>2. Job DB</code> → <code>3. Analytics DB</code>
+                  </div>
+                </div>
+              </div>
+              <div class="solution-step">
+                <div class="step-icon">📋</div>
+                <div class="step-content">
+                  <strong>Wajib Minta Sesuai Urutan</strong>
+                  <p>Setiap thread <strong>wajib</strong> meminta resource sesuai urutan prioritas — dari nomor kecil ke nomor besar. Tidak boleh melompat atau membalik urutan.</p>
+                </div>
+              </div>
+              <div class="solution-step">
+                <div class="step-icon">🛡️</div>
+                <div class="step-content">
+                  <strong>Gatekeeper Menjaga Urutan</strong>
+                  <p>Jika thread mencoba mengambil resource <em>tidak sesuai urutan</em>, Gatekeeper akan <strong>menolak</strong> atau <strong>mengurutkan ulang</strong> request tersebut secara otomatis.</p>
+                </div>
+              </div>
+              <div class="solution-step">
+                <div class="step-icon">🚫</div>
+                <div class="step-content">
+                  <strong>Siklus Mustahil Terbentuk</strong>
+                  <p>Karena semua thread mengakses resource dalam arah yang sama (kecil → besar), tidak mungkin terbentuk rantai siklus.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Flow -->
+          <div class="coffman-section">
+            <div class="section-label label-green">05</div>
+            <h3 class="coffman-heading">Alur Kerja Gatekeeper</h3>
+            <div class="coffman-flow">
+              <div class="cf-step"><div class="cf-icon">📨</div><div class="cf-label">Permintaan<br>Thread</div></div>
+              <div class="cf-connector"><div class="cf-line"></div><div class="cf-arrow-icon">→</div></div>
+              <div class="cf-step cf-gatekeeper"><div class="cf-icon">🛡️</div><div class="cf-label">Gatekeeper</div></div>
+              <div class="cf-connector"><div class="cf-line"></div><div class="cf-arrow-icon">→</div></div>
+              <div class="cf-step"><div class="cf-icon">🔀</div><div class="cf-label">Pengurutan<br>Resource</div></div>
+              <div class="cf-connector"><div class="cf-line"></div><div class="cf-arrow-icon">→</div></div>
+              <div class="cf-step"><div class="cf-icon">🔐</div><div class="cf-label">Eksekusi<br>Kunci</div></div>
+              <div class="cf-connector"><div class="cf-line"></div><div class="cf-arrow-icon">→</div></div>
+              <div class="cf-step cf-success"><div class="cf-icon">✅</div><div class="cf-label">Eksekusi<br>Aman</div></div>
+            </div>
+          </div>
+
+          <!-- Hasil -->
+          <div class="coffman-section">
+            <div class="section-label label-cyan">06</div>
+            <h3 class="coffman-heading">Hasil yang Dicapai</h3>
+            <div class="result-grid">
+              <div class="result-card">
+                <div class="result-icon">🔗</div>
+                <strong>Tidak Ada Siklus Dependency</strong>
+                <p>Dependency antar thread selalu searah (kecil → besar), sehingga grafik tunggu tidak pernah membentuk siklus.</p>
+              </div>
+              <div class="result-card">
+                <div class="result-icon">🚧</div>
+                <strong>Circular Wait Mustahil Terbentuk</strong>
+                <p>Secara matematis, urutan total (total ordering) pada resource membuat circular wait tidak mungkin terjadi secara struktural.</p>
+              </div>
+              <div class="result-card">
+                <div class="result-icon">🏗️</div>
+                <strong>Dicegah di Level Arsitektur</strong>
+                <p>Deadlock dicegah pada level desain sistem, bukan hanya di level kode — sehingga <em>developer tidak perlu khawatir</em> menulis kode yang salah urutan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kesimpulan -->
+          <div class="coffman-conclusion">
+            <div class="conclusion-icon">📌</div>
+            <div class="conclusion-content">
+              <strong>Kesimpulan</strong>
+              <p>Dengan pendekatan <strong>Priority Resource Tunnel (Gatekeeper System)</strong>, kondisi <strong>Circular Wait</strong> berhasil dihilangkan secara arsitektural, sehingga sistem talent matching tetap aman meskipun menangani <em>ribuan proses concurrent</em>. Cukup dengan memecahkan satu dari empat kondisi Coffman, deadlock menjadi <strong>mustahil terjadi</strong>.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSOLE -->
+    <section id="console" class="sim-section">
+      <div class="container">
+        <div class="console-card">
+          <div class="console-header">
+            <div class="console-dots"><span class="c-dot c-red"></span><span class="c-dot c-yellow"></span><span class="c-dot c-green"></span></div>
+            <span class="console-title">konsol-simulasi — bash</span>
+            <button class="console-clear-btn" onclick="clearConsole()">Bersihkan</button>
+          </div>
+          <div class="console-body" id="console-body">
+            <div class="console-line system"><span class="console-prefix">[SISTEM]</span> Simulasi Sistem Operasi v1.0 — Siap</div>
+            <div class="console-line system"><span class="console-prefix">[SISTEM]</span> Klik tombol simulasi di atas untuk memulai...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Dibuat untuk pembelajaran <strong>Sistem Operasi</strong> — Race Condition, Deadlock & Gatekeeper</p>
+      <p class="footer-sub">Simulasi Talent Matching AI &copy; 2026</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
